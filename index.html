@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B P Satwick — AI Engineer</title>
+<meta name="description" content="B P Satwick, AI Engineer in Bengaluru. I build LLM products: AI agents, RAG, text-to-SQL analytics, and the APIs and integrations around them.">
+<meta property="og:title" content="B P Satwick — AI Engineer">
+<meta property="og:description" content="AI agents, RAG, text-to-SQL analytics on AWS. LangChain, LangGraph, pgvector, Python.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #12151c;
+    --line: #232834;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --accent: #7cc4ff;
+    --accent-2: #a78bfa;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,13,18,.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .logo { font-family: var(--mono); font-weight: 500; color: var(--text); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 14px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  header { padding: 96px 0 72px; }
+  .eyebrow { font-family: var(--mono); color: var(--accent); font-size: 14px; letter-spacing: .02em; }
+  h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.1; margin: 12px 0 18px; letter-spacing: -.02em; }
+  h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 19px; max-width: 640px; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); font-weight: 500; font-size: 15px; background: var(--panel); }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #06121f; border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .status { margin-top: 28px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,.15); }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 14px; font-family: var(--mono); color: var(--accent); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+  .h2-title { font-size: 28px; font-weight: 700; margin: 0 0 32px; letter-spacing: -.01em; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: #34405a; transform: translateY(-2px); }
+  .card .tag { font-family: var(--mono); font-size: 12px; color: var(--accent-2); margin-bottom: 8px; }
+  .card h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.3; }
+  .card p { margin: 0 0 16px; color: var(--muted); font-size: 15px; flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: var(--mono); font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #1a1f2a; color: #c4cad6; border: 1px solid var(--line); }
+  .links { margin-top: 14px; display: flex; gap: 14px; font-size: 14px; }
+
+  .exp { display: grid; gap: 28px; }
+  .role { display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+  .role .when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
+  .role h3 { margin: 0; font-size: 18px; }
+  .role .org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
+  .role ul { margin: 0; padding-left: 18px; color: #c9ced8; }
+  .role li { margin: 4px 0; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .skills .card h3 { font-size: 15px; color: var(--text); }
+
+  .earlier { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .mini { background: transparent; border: 1px dashed var(--line); border-radius: 10px; padding: 16px; }
+  .mini h4 { margin: 0 0 6px; font-size: 15px; }
+  .mini p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+  .mini .links { margin-top: 0; font-size: 13px; }
+
+  footer { border-top: 1px solid var(--line); padding: 56px 0 72px; }
+  footer .h2-title { margin-bottom: 12px; }
+  footer p { color: var(--muted); margin: 0 0 24px; }
+  .small { font-size: 13px; color: #6b7384; margin-top: 40px; }
+
+  @media (max-width: 680px) {
+    nav ul { display: none; }
+    header { padding: 64px 0 48px; }
+    .role { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">satwick.bp</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Hi, I'm Satwick —</div>
+    <h1>AI Engineer building <span class="grad">LLM products</span> that ship.</h1>
+    <p class="lead">I build AI agents, RAG pipelines and text-to-SQL analytics on AWS, plus the APIs and integrations around them. Based in Bengaluru.</p>
+    <div class="cta">
+      <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="btn" href="https://www.linkedin.com/in/b-p-satwick-2b9a53223/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/satwickbp" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="mailto:satwickbp@gmail.com">Email</a>
+    </div>
+    <div class="status"><span class="dot"></span>Open to new opportunities in AI / GenAI engineering</div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <div class="h2-title">What I've built</div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="tag">Work · AI analytics</div>
+        <h3>AlignIQ — AI analytics assistant</h3>
+        <p>Ask a business question in plain English. It writes and runs SQL on an AWS Redshift warehouse, grounds the query with pgvector retrieval, and answers with the chart that fits the data.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">Redshift</span><span class="chip">pgvector</span><span class="chip">Embeddings</span></div>
+        <div class="links"><a href="https://aligntoday.com/" target="_blank" rel="noopener">aligntoday.com ↗</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Work · Agents</div>
+        <h3>Requirements-to-project AI agent</h3>
+        <p>An agent that reads a requirements document and builds the project from it, orchestrating multi-step planning and code generation.</p>
+        <div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Python</span></div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Work · Fintech</div>
+        <h3>Market signal platform — US equities &amp; crypto</h3>
+        <p>Technical-analysis signals generated every morning and sent on WhatsApp. Automated fundamental analysis on earnings, near real-time news from X, and automated crypto trading.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Alpha Vantage</span><span class="chip">X API</span><span class="chip">Twilio</span><span class="chip">Coinbase</span></div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Work · Search</div>
+        <h3>Parivar Search — family trees from old records</h3>
+        <p>Web app and search engine over a large dataset of family records from old pandit genealogy documents, with results shown as family trees.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">ML search</span></div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Work · Platform</div>
+        <h3>Align API &amp; Google Sheets connector</h3>
+        <p>Built the platform's API layer on AWS and integrations with Google Workspace, Asana and QuickBooks. Published a Sheets connector on the Google Workspace Marketplace.</p>
+        <div class="chips"><span class="chip">API Gateway</span><span class="chip">Cognito</span><span class="chip">Apps Script</span><span class="chip">TypeScript</span><span class="chip">C# / .NET</span></div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Early work · Healthcare</div>
+        <h3>AI healthcare chatbot</h3>
+        <p>A Python chatbot that answers health-related questions and retrieves medical information for users. Built during my ML internship at Compsoft.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">NLP</span></div>
+        <div class="links"><a href="https://github.com/satwickbp/healthcarechatbot" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="h2-title">Where I've worked</div>
+    <div class="exp">
+      <div class="role">
+        <div class="when">May 2025 — Present</div>
+        <div>
+          <h3>AI Developer</h3>
+          <div class="org">Mindlinks Inc / NeuralRoots · Bengaluru</div>
+          <ul>
+            <li>Built AlignIQ, an AI analytics assistant: text-to-SQL on Redshift, pgvector retrieval, automatic charts.</li>
+            <li>Built the Align platform's AWS API layer and Google, Asana and QuickBooks integrations.</li>
+            <li>Built a daily signal and news platform for US equities and crypto.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Nov 2024 — May 2025</div>
+        <div>
+          <h3>Project Intern</h3>
+          <div class="org">Mindlinks Inc / NeuralRoots · Bengaluru</div>
+          <ul>
+            <li>Built an AI agent with LangChain and LangGraph that turns requirements documents into projects.</li>
+            <li>Built the Parivar Search web app and search engine.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Aug 2024 — Nov 2024</div>
+        <div>
+          <h3>Game Developer Intern</h3>
+          <div class="org">Arkham Archives · Remote</div>
+          <ul><li>Built gameplay systems in Unreal Engine 5 with Blueprints and C++.</li></ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Aug 2023 — Oct 2023</div>
+        <div>
+          <h3>Machine Learning Intern</h3>
+          <div class="org">Compsoft Technology Solutions</div>
+          <ul><li>Built an AI healthcare chatbot in Python.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="h2-title">Tools I work with</div>
+    <div class="skills">
+      <div class="card"><h3>GenAI &amp; LLMs</h3><div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">AI agents</span><span class="chip">RAG</span><span class="chip">Text-to-SQL</span><span class="chip">Embeddings</span><span class="chip">Prompt engineering</span><span class="chip">MemberJunction</span></div></div>
+      <div class="card"><h3>Data</h3><div class="chips"><span class="chip">AWS Redshift</span><span class="chip">PostgreSQL</span><span class="chip">pgvector</span><span class="chip">MySQL</span><span class="chip">SQL</span><span class="chip">Web scraping</span></div></div>
+      <div class="card"><h3>Cloud &amp; backend</h3><div class="chips"><span class="chip">API Gateway</span><span class="chip">Cognito</span><span class="chip">S3</span><span class="chip">IAM</span><span class="chip">CloudWatch</span><span class="chip">REST APIs</span><span class="chip">Flask</span></div></div>
+      <div class="card"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">C# / .NET</span><span class="chip">SQL</span><span class="chip">C++</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="earlier">
+  <div class="wrap">
+    <h2>Academic &amp; earlier projects</h2>
+    <div class="h2-title">From college</div>
+    <div class="earlier">
+      <div class="mini"><h4>Smart Voting System</h4><p>Face-recognition voting with OpenCV (LBPH), Flask and MySQL.</p></div>
+      <div class="mini"><h4>Toon Tanks</h4><p>Unreal Engine 5 · C++ tank game with enemy AI.</p><div class="links"><a href="https://youtu.be/TUX69WrqQ0I" target="_blank" rel="noopener">Video</a><a href="https://github.com/satwickbp/ToonTanks" target="_blank" rel="noopener">Code</a></div></div>
+      <div class="mini"><h4>Simple Shooter</h4><p>Unreal Engine 5 · C++ shooter with enemy AI.</p><div class="links"><a href="https://youtu.be/rONTxf3X5D8" target="_blank" rel="noopener">Video</a><a href="https://github.com/satwickbp/SimpleShooter" target="_blank" rel="noopener">Code</a></div></div>
+      <div class="mini"><h4>Zombie Survival</h4><p>Unreal Engine 5 · wave spawning and combat AI.</p><div class="links"><a href="https://youtu.be/1lkoFutYzuE" target="_blank" rel="noopener">Video</a></div></div>
+      <div class="mini"><h4>Balloon Pop</h4><p>Unity · C# mobile game with difficulty scaling.</p><div class="links"><a href="https://youtube.com/shorts/4w2oGa6qce4" target="_blank" rel="noopener">Video</a><a href="https://github.com/satwickbp/BalloonPop" target="_blank" rel="noopener">Code</a></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="h2-title">Let's talk</div>
+    <p>Best reached by email or LinkedIn.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:satwickbp@gmail.com">satwickbp@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/b-p-satwick-2b9a53223/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/satwickbp" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="small">B.E. Computer Science, Sir M Visvesvaraya Institute of Technology, Bengaluru · © 2026 B P Satwick</div>
+  </div>
+</footer>
+
+</body>
+</html>
