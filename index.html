@@ -189,6 +189,13 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
 @media (max-width:900px){.intro .wrap{grid-template-columns:1fr;gap:40px}.skillgrid div{grid-template-columns:1fr;gap:2px}}
 @media (max-width:560px){.top .rbtn{display:inline-block!important}}
 
+
+.lynx svg{width:100%;height:auto;display:block}
+.vinfo{margin-top:12px;font-size:13px;color:var(--mist)}
+.alert{margin-top:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--ink);font-size:14px;min-height:42px;opacity:.4;transition:all .3s}
+.alert.in{opacity:1;border-color:var(--amber);color:var(--amber)}
+.alert.out{opacity:1;border-color:var(--ok);color:var(--ok)}
+
 /* reveal on scroll, used only for the project mockups */
 @media (max-width:900px){
   .hero .wrap,.proj,.skills .wrap{grid-template-columns:1fr}
@@ -255,6 +262,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
           <li>Built the Align platform's API layer on AWS API Gateway and Cognito, plus Google, Asana and QuickBooks integrations.</li>
           <li>Published a Google Sheets connector on the Google Workspace Marketplace.</li>
           <li>Built a market signal platform for US equities and crypto with daily WhatsApp signals.</li>
+          <li>Built Harbour Lynx: vessel and barge tracking on Google Maps with Datalastic data and geofence entry and exit alerts.</li>
         </ul></div></li>
       <li><span class="when">Nov 2024 to May 2025</span><div><h3>Project Intern</h3><div class="org">Mindlinks Inc and NeuralRoots, Bengaluru</div>
         <ul>
@@ -366,6 +374,37 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
       </div>
     </article>
 
+
+    <article class="proj" id="p-lynx">
+      <div>
+        <h3>Harbour Lynx</h3>
+        <p class="ctx">Vessel tracking and geofence alerts, 2025</p>
+        <ul class="tags"><li>Datalastic API</li><li>Google Maps API</li><li>Geofencing</li><li>Vessel data</li></ul>
+        <dl class="pbr">
+          <div><dt>Problem</dt><dd>Operators needed to know where their vessels and barges were, and when one arrived at or left a port or work zone.</dd></div>
+          <div><dt>Built</dt><dd>Vessel tracking on Google Maps using the Datalastic API for position, length, breadth, port and destination. Users draw geofences on the map, and the system alerts them when a vessel enters or exits one.</dd></div>
+          <div class="res"><dt>Result</dt><dd>Live vessel and barge positions on one map, with automatic entry and exit alerts.</dd></div>
+        </dl>
+      </div>
+      <div class="mock lynx" data-anim="lynx">
+        <div class="t">Live map, sample vessels</div>
+        <svg viewBox="0 0 420 260" aria-hidden="true">
+          <rect width="420" height="260" rx="10" fill="#10284A"/>
+          <path d="M0 200 C80 180 120 215 190 205 S320 170 420 190 V260 H0Z" fill="#1A2E22"/>
+          <path d="M300 0 C330 40 360 50 420 45 V0Z" fill="#1A2E22"/>
+          <text x="196" y="236" fill="#93A6BF" font-size="12">Port</text>
+          <polygon id="fence" points="150,120 270,105 300,170 210,195 140,170" fill="rgba(255,181,71,.12)" stroke="#FFB547" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="225" y="182" fill="#FFB547" font-size="12" text-anchor="middle">Geofence: berth zone</text>
+          <path id="route" d="M20 40 C90 60 150 110 200 150 S300 200 400 110" fill="none" stroke="#5B8CFF" stroke-width="1.5" stroke-dasharray="3 6" opacity=".6"/>
+          <g id="ship"><circle r="7" fill="#5B8CFF"/><circle r="12" fill="none" stroke="#5B8CFF" opacity=".4"/></g>
+          <g transform="translate(330,215)"><circle r="5" fill="#93A6BF"/><text x="10" y="4" fill="#93A6BF" font-size="11">Barge</text></g>
+          <g transform="translate(60,150)"><circle r="5" fill="#93A6BF"/><text x="10" y="4" fill="#93A6BF" font-size="11">Barge</text></g>
+        </svg>
+        <div class="vinfo" id="vinfo">MV Coral Star, 182 m × 28 m, heading to Port</div>
+        <div class="alert" id="valert" role="status"></div>
+      </div>
+    </article>
+
     <article class="proj" id="p-parivar">
       <div>
         <h3>Parivar Search</h3>
@@ -392,15 +431,6 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
       </div>
     </article>
 
-    <h3 style="font-family:var(--display);font-size:24px;margin:72px 0 0">Earlier projects</h3>
-    <div class="early">
-      <div><h4>Healthcare chatbot</h4><p>Answers health questions in plain language. Python.</p><a href="https://github.com/satwickbp/healthcarechatbot" target="_blank" rel="noopener">Code</a></div>
-      <div><h4>Smart Voting System</h4><p>Face-recognition voting with OpenCV, Flask and MySQL.</p></div>
-      <div><h4>Toon Tanks</h4><p>Tank game with enemy AI in Unreal Engine 5.</p><a href="https://youtu.be/TUX69WrqQ0I" target="_blank" rel="noopener">Video</a><a href="https://github.com/satwickbp/ToonTanks" target="_blank" rel="noopener">Code</a></div>
-      <div><h4>Simple Shooter</h4><p>Third-person shooter with enemy AI in Unreal Engine 5.</p><a href="https://youtu.be/rONTxf3X5D8" target="_blank" rel="noopener">Video</a><a href="https://github.com/satwickbp/SimpleShooter" target="_blank" rel="noopener">Code</a></div>
-      <div><h4>Zombie Survival</h4><p>Wave spawning and combat AI in Unreal Engine 5.</p><a href="https://youtu.be/1lkoFutYzuE" target="_blank" rel="noopener">Video</a></div>
-      <div><h4>Balloon Pop</h4><p>Mobile game with difficulty scaling in Unity.</p><a href="https://youtube.com/shorts/4w2oGa6qce4" target="_blank" rel="noopener">Video</a><a href="https://github.com/satwickbp/BalloonPop" target="_blank" rel="noopener">Code</a></div>
-    </div>
   </div>
 </section>
 
@@ -414,7 +444,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
         <div><dt>Data</dt><dd>AWS Redshift, PostgreSQL, pgvector, MySQL, SQL, web scraping</dd></div>
         <div><dt>Cloud</dt><dd>AWS API Gateway, Cognito, S3, IAM, CloudWatch</dd></div>
         <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, C# / .NET, SQL, C++</dd></div>
-        <div><dt>Integrations</dt><dd>Google Workspace and Apps Script, Asana, QuickBooks, Twilio, Alpha Vantage, X API, Coinbase</dd></div>
+        <div><dt>Integrations</dt><dd>Google Workspace and Apps Script, Google Maps API, Datalastic API, Asana, QuickBooks, Twilio, Alpha Vantage, X API, Coinbase</dd></div>
       </dl>
     </div>
     <div>
@@ -496,6 +526,26 @@ const players = {
   tree(el){ const parts=[...el.querySelectorAll('.node,.edge')];
     const order=[parts[2],parts[0],parts[3],parts[4],parts[1],parts[5],parts[6],parts[7]];
     order.forEach((p,i)=>setTimeout(()=>p.classList.add('on'), i*(reduce?0:260))); },
+
+  lynx(el){
+    const route=el.querySelector('#route'), ship=el.querySelector('#ship'), fence=el.querySelector('#fence'),
+          alertEl=el.querySelector('#valert'), L=route.getTotalLength();
+    const poly=fence.getAttribute('points').trim().split(/\s+/).map(p=>p.split(',').map(Number));
+    const inside=(x,y)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];
+      if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;};
+    const stamp=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    let was=false; alertEl.textContent='Watching 1 geofence, 3 vessels';
+    if(reduce){const pt=route.getPointAtLength(L*.55);ship.setAttribute('transform',`translate(${pt.x},${pt.y})`);
+      alertEl.className='alert in';alertEl.textContent='MV Coral Star entered Geofence: berth zone';return;}
+    let t0=null;const dur=9000;
+    function step(ts){ if(!t0)t0=ts; const f=((ts-t0)%dur)/dur, pt=route.getPointAtLength(L*f);
+      ship.setAttribute('transform',`translate(${pt.x},${pt.y})`);
+      const now=inside(pt.x,pt.y);
+      if(now&&!was){alertEl.className='alert in';alertEl.textContent=`${stamp()}  MV Coral Star entered Geofence: berth zone`;}
+      if(!now&&was){alertEl.className='alert out';alertEl.textContent=`${stamp()}  MV Coral Star exited Geofence: berth zone`;}
+      was=now; requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  },
   hub(){}
 };
 const io = new IntersectionObserver(es=>es.forEach(e=>{
@@ -511,7 +561,7 @@ const skills = [
   ["Python","p-signals"],["Node.js","p-parivar"],["ML search","p-parivar"],["TypeScript","p-align"],
   ["C# / .NET","p-align"],["API Gateway","p-align"],["Cognito","p-align"],["CloudWatch","p-align"],
   ["S3","p-align"],["IAM","p-align"],["Apps Script","p-align"],["Asana API","p-align"],["QuickBooks","p-align"],
-  ["Twilio","p-signals"],["Alpha Vantage","p-signals"],["X API","p-signals"],["Coinbase","p-signals"],
+  ["Twilio","p-signals"],["Alpha Vantage","p-signals"],["X API","p-signals"],["Coinbase","p-signals"],["Datalastic API","p-lynx"],["Google Maps API","p-lynx"],["Geofencing","p-lynx"],
   ["Web scraping","p-signals"],["GPT","p-agent","llm"],["Claude","p-agent","llm"],["Gemini","p-aligniq","llm"],
   ["DeepSeek","p-aligniq","llm"],["Grok","p-signals","llm"],["MemberJunction","p-aligniq"]
 ];
