@@ -36,7 +36,7 @@ a{color:var(--cobalt)}
 .top{position:sticky;top:0;z-index:20;background:rgba(14,26,43,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font-family:var(--display);font-weight:700;font-size:20px;color:var(--paper);text-decoration:none;letter-spacing:-.01em}
-.top nav{display:flex;gap:28px}
+.top nav{display:flex;gap:28px;align-items:center}
 .top nav a{color:var(--mist);text-decoration:none;font-size:15px}
 .top nav a:hover{color:var(--paper)}
 
@@ -165,6 +165,30 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
 .contact p{color:var(--mist);max-width:48ch;margin:0 0 32px}
 .foot{color:#6E819B;font-size:14px;margin-top:80px}
 
+
+/* intro */
+.intro{padding:96px 0 88px}
+.intro .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:64px;align-items:center}
+.intro .hello{font-size:19px;color:var(--mist);margin:0 0 6px}
+.intro h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,7vw,88px);line-height:.95;letter-spacing:-.04em;margin:0 0 14px}
+.intro .role{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.6vw,30px);color:var(--cobalt);margin:0 0 22px;letter-spacing:-.01em}
+.intro p.lead{color:#BBC8D9;font-size:18px;max-width:52ch;margin:0 0 32px}
+.facts{background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:8px 24px;margin:0}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{color:var(--mist);font-size:15px}
+.facts dd{margin:0;font-weight:500}
+.top .rbtn{padding:8px 16px;border-radius:999px;background:var(--cobalt);color:#fff!important;font-weight:600}
+.xp ul{margin:6px 0 0;padding-left:18px;color:#BBC8D9;display:block}
+.xp ul li{display:list-item;border:0;padding:2px 0}
+.skillgrid{display:grid;gap:18px;margin:0}
+.skillgrid div{display:grid;grid-template-columns:130px 1fr;gap:16px}
+.skillgrid dt{color:var(--mist);font-size:15px}
+.skillgrid dd{margin:0;color:var(--paper)}
+#p-aligniq .demo{align-self:start}
+@media (max-width:900px){.intro .wrap{grid-template-columns:1fr;gap:40px}.skillgrid div{grid-template-columns:1fr;gap:2px}}
+@media (max-width:560px){.top .rbtn{display:inline-block!important}}
+
 /* reveal on scroll, used only for the project mockups */
 @media (max-width:900px){
   .hero .wrap,.proj,.skills .wrap{grid-template-columns:1fr}
@@ -172,7 +196,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
   .xp li{grid-template-columns:1fr;gap:4px}
   .top nav{gap:18px}
 }
-@media (max-width:560px){ .top nav a:nth-child(n+3){display:none} .wrap{padding:0 20px} }
+@media (max-width:560px){ .top nav a:not(.rbtn){display:none} .wrap{padding:0 20px} }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
@@ -183,64 +207,88 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">Satwick</a>
+    <a class="brand" href="#">B P Satwick</a>
     <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#work">Projects</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
+      <a class="rbtn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
 </header>
 
 <main>
-<section class="hero" style="border-top:0">
+<section class="intro" style="border-top:0">
   <div class="wrap">
     <div>
-      <h1>I turn plain questions into answers from your data.</h1>
-      <p>I'm Satwick, an AI engineer in Bengaluru. I build LLM products like text-to-SQL analytics, AI agents and RAG search, plus the AWS APIs and integrations that put them in front of users.</p>
+      <p class="hello">Hi, I'm</p>
+      <h1>B P Satwick</h1>
+      <p class="role">AI Engineer building GenAI products on AWS</p>
+      <p class="lead">For the last 2 years I've built LLM products at Mindlinks and NeuralRoots: AI agents and conversational analytics on MemberJunction, multi-step agents with LangGraph, and the AWS APIs and integrations behind them.</p>
       <div class="btns">
-        <a class="btn solid" href="#work">See my work</a>
-        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="btn" href="mailto:satwickbp@gmail.com">Email me</a>
+        <a class="btn solid" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/b-p-satwick-2b9a53223/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/satwickbp" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:satwickbp@gmail.com">Email</a>
       </div>
       <div class="avail"><i aria-hidden="true"></i>Open to new opportunities in AI engineering</div>
     </div>
+    <dl class="facts">
+      <div><dt>Current role</dt><dd>AI Developer, Mindlinks Inc and NeuralRoots</dd></div>
+      <div><dt>Experience</dt><dd>2 years in AI development, including a 6-month internship</dd></div>
+      <div><dt>Focus</dt><dd>AI agents, conversational analytics, text-to-SQL, RAG</dd></div>
+      <div><dt>Core stack</dt><dd>MemberJunction, LangGraph, TypeScript, Python, AWS</dd></div>
+      <div><dt>Location</dt><dd>Bengaluru, open to relocating</dd></div>
+      <div><dt>Education</dt><dd>B.E. Computer Science, Sir MVIT, 2024</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <div class="demo" aria-label="Animated example of a text-to-SQL assistant">
-      <div class="bar"><b>Ask your data</b><span id="dstate">Writing SQL</span></div>
-      <div class="ask" id="dq" aria-live="polite"></div>
-      <div class="sql" id="dsql" aria-hidden="true"></div>
-      <div class="chart" id="dchart" aria-hidden="true"></div>
-      <div class="foot">An illustration of the kind of assistant I build. Sample data.</div>
-    </div>
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="xp" style="margin-top:36px">
+      <li><span class="when">May 2025 to now</span><div><h3>AI Developer</h3><div class="org">Mindlinks Inc and NeuralRoots, Bengaluru</div>
+        <ul>
+          <li>Built AlignIQ, an AI analytics assistant on MemberJunction that answers questions over AWS Redshift with SQL and charts.</li>
+          <li>Built the Align platform's API layer on AWS API Gateway and Cognito, plus Google, Asana and QuickBooks integrations.</li>
+          <li>Published a Google Sheets connector on the Google Workspace Marketplace.</li>
+          <li>Built a market signal platform for US equities and crypto with daily WhatsApp signals.</li>
+        </ul></div></li>
+      <li><span class="when">Nov 2024 to May 2025</span><div><h3>Project Intern</h3><div class="org">Mindlinks Inc and NeuralRoots, Bengaluru</div>
+        <ul>
+          <li>Built an AI agent with LangChain and LangGraph that turns a requirements document into a project.</li>
+          <li>Built the Parivar Search web app and search engine over historical family records.</li>
+        </ul></div></li>
+      <li><span class="when">Aug to Nov 2024</span><div><h3>Game Developer Intern</h3><div class="org">Arkham Archives, remote</div><p>Gameplay systems in Unreal Engine 5 with Blueprints and C++.</p></div></li>
+      <li><span class="when">Aug to Oct 2023</span><div><h3>Machine Learning Intern</h3><div class="org">Compsoft Technology Solutions</div><p>An AI healthcare chatbot in Python.</p></div></li>
+    </ol>
   </div>
 </section>
 
 <section id="work">
   <div class="wrap">
-    <h2>Selected work</h2>
-    <p class="sub">Products I've built at Mindlinks and NeuralRoots, from the AI layer down to the APIs underneath.</p>
+    <h2>Projects</h2>
+    <p class="sub">What I built at Mindlinks and NeuralRoots, and how.</p>
 
     <article class="proj" id="p-aligniq">
       <div>
         <h3>AlignIQ</h3>
         <p class="ctx">AI analytics for the <a href="https://aligntoday.com/" target="_blank" rel="noopener">Align</a> platform, 2025 to now</p>
-        <ul class="tags"><li>Python</li><li>LangChain</li><li>AWS Redshift</li><li>pgvector</li><li>Embeddings</li></ul>
+        <ul class="tags"><li>MemberJunction</li><li>TypeScript</li><li>Node.js</li><li>AWS Redshift</li><li>pgvector</li><li>Embeddings</li></ul>
         <dl class="pbr">
           <div><dt>Problem</dt><dd>Business users had their data in a Redshift warehouse but needed an analyst to write SQL for every question.</dd></div>
-          <div><dt>Built</dt><dd>A chat assistant that finds the relevant tables with pgvector search, writes and runs the SQL, and picks the chart that fits the result.</dd></div>
+          <div><dt>Built</dt><dd>Custom AI agents and actions on MemberJunction's data layer. The agent finds the right tables with pgvector search, writes and runs the SQL on Redshift, and picks the chart that fits the result.</dd></div>
           <div class="res"><dt>Result</dt><dd>Users ask in plain English and get a chart back, without writing a query.</dd></div>
         </dl>
       </div>
-      <div class="mock" data-anim="retrieval">
-        <div class="t">Finding the right tables for "revenue by region last quarter"</div>
-        <div class="match"><span>orders</span><div class="track"><div class="fill" data-w="92"></div></div><span class="s">0.92</span></div>
-        <div class="match"><span>regions</span><div class="track"><div class="fill" data-w="87"></div></div><span class="s">0.87</span></div>
-        <div class="match"><span>invoices</span><div class="track"><div class="fill" data-w="64"></div></div><span class="s">0.64</span></div>
-        <div class="match"><span>tasks</span><div class="track"><div class="fill" data-w="21"></div></div><span class="s">0.21</span></div>
-        <div class="match"><span>users</span><div class="track"><div class="fill" data-w="14"></div></div><span class="s">0.14</span></div>
-        <div class="picked">Joined <b>orders</b> and <b>regions</b>, grouped by quarter. Chart: <b>bar, sorted</b></div>
+      <div class="demo" aria-label="Animated example of the AlignIQ analytics agent">
+        <div class="bar"><b>Ask your data</b><span id="dstate">Writing SQL</span></div>
+        <div class="ask" id="dq" aria-live="polite"></div>
+        <div class="sql" id="dsql" aria-hidden="true"></div>
+        <div class="chart" id="dchart" aria-hidden="true"></div>
+        <div class="foot">How the agent works, shown with sample data.</div>
       </div>
     </article>
 
@@ -262,6 +310,37 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
         <div class="step"><span class="ic">✓</span>Generate API and services</div>
         <div class="step"><span class="ic">✓</span>Generate UI screens</div>
         <div class="step"><span class="ic">✓</span>Write tests and README</div>
+      </div>
+    </article>
+
+    <article class="proj" id="p-align">
+      <div>
+        <h3>Align API and connectors</h3>
+        <p class="ctx">Platform engineering for Align, 2025</p>
+        <ul class="tags"><li>AWS API Gateway</li><li>Cognito</li><li>IAM</li><li>S3</li><li>CloudWatch</li><li>Apps Script</li><li>TypeScript</li><li>C# / .NET</li></ul>
+        <dl class="pbr">
+          <div><dt>Problem</dt><dd>Align needed a secure public API and had to sync with the tools its customers already used.</dd></div>
+          <div><dt>Built</dt><dd>The API layer on API Gateway with Cognito auth and CloudWatch monitoring, integrations with Google, Asana and QuickBooks, and a Google Sheets connector.</dd></div>
+          <div class="res"><dt>Result</dt><dd>The Sheets connector is published on the Google Workspace Marketplace.</dd></div>
+        </dl>
+      </div>
+      <div class="mock hub" data-anim="hub">
+        <div class="t">Requests flowing through the Align API</div>
+        <svg viewBox="0 0 420 260" aria-hidden="true">
+          <line class="wire" x1="210" y1="130" x2="70" y2="40"/>
+          <line class="wire" x1="210" y1="130" x2="350" y2="40"/>
+          <line class="wire" x1="210" y1="130" x2="70" y2="220"/>
+          <line class="wire" x1="210" y1="130" x2="350" y2="220"/>
+          <circle class="pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M70 40 L210 130"/></circle>
+          <circle class="pulse" r="4"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite" path="M210 130 L350 40"/></circle>
+          <circle class="pulse" r="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M70 220 L210 130"/></circle>
+          <circle class="pulse" r="4"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M210 130 L350 220"/></circle>
+          <g class="n core"><rect x="140" y="106" width="140" height="48" rx="10"/><text x="210" y="128">Align API</text><text x="210" y="145" style="fill:#93A6BF;font-size:11px">Cognito auth</text></g>
+          <g class="n"><rect x="15" y="20" width="110" height="38" rx="8"/><text x="70" y="44">Google Sheets</text></g>
+          <g class="n"><rect x="295" y="20" width="110" height="38" rx="8"/><text x="350" y="44">Asana</text></g>
+          <g class="n"><rect x="15" y="200" width="110" height="38" rx="8"/><text x="70" y="224">QuickBooks</text></g>
+          <g class="n"><rect x="295" y="200" width="110" height="38" rx="8"/><text x="350" y="224">CloudWatch</text></g>
+        </svg>
       </div>
     </article>
 
@@ -313,66 +392,6 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
       </div>
     </article>
 
-    <article class="proj" id="p-align">
-      <div>
-        <h3>Align API and connectors</h3>
-        <p class="ctx">Platform engineering for Align, 2025</p>
-        <ul class="tags"><li>AWS API Gateway</li><li>Cognito</li><li>IAM</li><li>S3</li><li>CloudWatch</li><li>Apps Script</li><li>TypeScript</li><li>C# / .NET</li></ul>
-        <dl class="pbr">
-          <div><dt>Problem</dt><dd>Align needed a secure public API and had to sync with the tools its customers already used.</dd></div>
-          <div><dt>Built</dt><dd>The API layer on API Gateway with Cognito auth and CloudWatch monitoring, integrations with Google, Asana and QuickBooks, and a Google Sheets connector.</dd></div>
-          <div class="res"><dt>Result</dt><dd>The Sheets connector is published on the Google Workspace Marketplace.</dd></div>
-        </dl>
-      </div>
-      <div class="mock hub" data-anim="hub">
-        <div class="t">Requests flowing through the Align API</div>
-        <svg viewBox="0 0 420 260" aria-hidden="true">
-          <line class="wire" x1="210" y1="130" x2="70" y2="40"/>
-          <line class="wire" x1="210" y1="130" x2="350" y2="40"/>
-          <line class="wire" x1="210" y1="130" x2="70" y2="220"/>
-          <line class="wire" x1="210" y1="130" x2="350" y2="220"/>
-          <circle class="pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M70 40 L210 130"/></circle>
-          <circle class="pulse" r="4"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite" path="M210 130 L350 40"/></circle>
-          <circle class="pulse" r="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M70 220 L210 130"/></circle>
-          <circle class="pulse" r="4"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M210 130 L350 220"/></circle>
-          <g class="n core"><rect x="140" y="106" width="140" height="48" rx="10"/><text x="210" y="128">Align API</text><text x="210" y="145" style="fill:#93A6BF;font-size:11px">Cognito auth</text></g>
-          <g class="n"><rect x="15" y="20" width="110" height="38" rx="8"/><text x="70" y="44">Google Sheets</text></g>
-          <g class="n"><rect x="295" y="20" width="110" height="38" rx="8"/><text x="350" y="44">Asana</text></g>
-          <g class="n"><rect x="15" y="200" width="110" height="38" rx="8"/><text x="70" y="224">QuickBooks</text></g>
-          <g class="n"><rect x="295" y="200" width="110" height="38" rx="8"/><text x="350" y="224">CloudWatch</text></g>
-        </svg>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="skills" class="skills">
-  <div class="wrap">
-    <div>
-      <div class="sphere" id="sphere" aria-label="Skills. Select a skill to jump to the project that uses it."></div>
-      <p class="hint">Drag to spin. Select a skill to see where I used it.</p>
-    </div>
-    <div>
-      <h2>How I can help</h2>
-      <div class="help">
-        <div><h3>LLM features on your data</h3><p>Text-to-SQL, RAG search and chat assistants grounded in your own tables and documents.</p></div>
-        <div><h3>Agents and automation</h3><p>Multi-step LangGraph agents that plan, call tools and finish real tasks.</p></div>
-        <div><h3>The backend around AI</h3><p>Secure AWS APIs, auth, monitoring, and integrations with the tools teams already use.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <h2>Experience</h2>
-    <ol class="xp" style="margin-top:36px">
-      <li><span class="when">May 2025 to now</span><div><h3>AI Developer</h3><div class="org">Mindlinks Inc and NeuralRoots, Bengaluru</div><p>AlignIQ, the Align API and integrations, and the market signal platform.</p></div></li>
-      <li><span class="when">Nov 2024 to May 2025</span><div><h3>Project Intern</h3><div class="org">Mindlinks Inc and NeuralRoots, Bengaluru</div><p>The requirements-to-project agent and Parivar Search.</p></div></li>
-      <li><span class="when">Aug to Nov 2024</span><div><h3>Game Developer Intern</h3><div class="org">Arkham Archives, remote</div><p>Gameplay systems in Unreal Engine 5 with Blueprints and C++.</p></div></li>
-      <li><span class="when">Aug to Oct 2023</span><div><h3>Machine Learning Intern</h3><div class="org">Compsoft Technology Solutions</div><p>An AI healthcare chatbot in Python.</p></div></li>
-    </ol>
-
     <h3 style="font-family:var(--display);font-size:24px;margin:72px 0 0">Earlier projects</h3>
     <div class="early">
       <div><h4>Healthcare chatbot</h4><p>Answers health questions in plain language. Python.</p><a href="https://github.com/satwickbp/healthcarechatbot" target="_blank" rel="noopener">Code</a></div>
@@ -385,16 +404,36 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
   </div>
 </section>
 
+<section id="skills" class="skills">
+  <div class="wrap">
+    <div>
+      <h2>Skills</h2>
+      <dl class="skillgrid" style="margin-top:28px">
+        <div><dt>AI and LLMs</dt><dd>MemberJunction, LangChain, LangGraph, AI agents, RAG, text-to-SQL, embeddings, prompt engineering</dd></div>
+        <div><dt>Models</dt><dd>GPT, Claude, Gemini, Grok, DeepSeek</dd></div>
+        <div><dt>Data</dt><dd>AWS Redshift, PostgreSQL, pgvector, MySQL, SQL, web scraping</dd></div>
+        <div><dt>Cloud</dt><dd>AWS API Gateway, Cognito, S3, IAM, CloudWatch</dd></div>
+        <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, C# / .NET, SQL, C++</dd></div>
+        <div><dt>Integrations</dt><dd>Google Workspace and Apps Script, Asana, QuickBooks, Twilio, Alpha Vantage, X API, Coinbase</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="sphere" id="sphere" aria-label="Skills. Select a skill to jump to the project that uses it."></div>
+      <p class="hint">Drag to spin. Select a skill to see the project where I used it.</p>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap">
-    <h2>Have an AI feature to build? Let's talk.</h2>
-    <p>The fastest way to reach me is email.</p>
+    <h2>Let's talk about your AI team.</h2>
+    <p>I'm open to AI Engineer and GenAI Developer roles. Email is the quickest way to reach me.</p>
     <div class="btns">
       <a class="btn solid" href="mailto:satwickbp@gmail.com">satwickbp@gmail.com</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
       <a class="btn" href="https://www.linkedin.com/in/b-p-satwick-2b9a53223/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/satwickbp" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="foot">B.E. Computer Science, Sir M Visvesvaraya Institute of Technology. Bengaluru, 2026.</p>
+    <p class="foot">B P Satwick, Bengaluru, 2026.</p>
   </div>
 </section>
 </main>
@@ -467,7 +506,7 @@ if (reduce) document.querySelectorAll('.hub animateMotion').forEach(a=>a.parentN
 
 /* ---------- skill sphere ---------- */
 const skills = [
-  ["LangChain","p-aligniq"],["LangGraph","p-agent"],["RAG","p-aligniq"],["Text-to-SQL","p-aligniq"],
+  ["LangChain","p-agent"],["LangGraph","p-agent"],["RAG","p-aligniq"],["Text-to-SQL","p-aligniq"],
   ["pgvector","p-aligniq"],["Redshift","p-aligniq"],["Embeddings","p-aligniq"],["AI agents","p-agent"],
   ["Python","p-signals"],["Node.js","p-parivar"],["ML search","p-parivar"],["TypeScript","p-align"],
   ["C# / .NET","p-align"],["API Gateway","p-align"],["Cognito","p-align"],["CloudWatch","p-align"],
