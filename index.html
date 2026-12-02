@@ -196,6 +196,28 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
 .alert.in{opacity:1;border-color:var(--amber);color:var(--amber)}
 .alert.out{opacity:1;border-color:var(--ok);color:var(--ok)}
 
+
+.what{font-size:18px;color:var(--paper);margin:0 0 14px;max-width:46ch}
+.feat{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{position:relative;padding-left:22px;color:#BBC8D9}
+.feat li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--amber)}
+.insight{margin-top:12px;font-size:14px;color:var(--paper);min-height:42px;opacity:0;transition:opacity .4s}
+.insight.on{opacity:1}
+.acts{display:flex;gap:8px;margin-top:10px}
+.pill{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mist);transition:all .3s}
+.pill.on{border-color:var(--ok);color:var(--ok)}
+.pill.busy{border-color:var(--cobalt);color:var(--cobalt)}
+.irow{display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.irow .logo{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px}
+.irow b{display:block;font-weight:600;font-size:15px}
+.irow small{color:var(--mist);font-size:13px}
+.st{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mist);transition:all .3s;white-space:nowrap}
+.st.busy{border-color:var(--cobalt);color:var(--cobalt)}
+.st.ok{border-color:var(--ok);color:var(--ok);background:rgba(94,214,160,.08)}
+.slog{margin-top:14px;font-size:13px;color:var(--mist);min-height:20px;opacity:0;transition:opacity .4s}
+.slog.on{opacity:1}
+.slog b{color:var(--ok);font-weight:600}
+
 /* reveal on scroll, used only for the project mockups */
 @media (max-width:900px){
   .hero .wrap,.proj,.skills .wrap{grid-template-columns:1fr}
@@ -231,8 +253,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
     <div>
       <p class="hello">Hi, I'm</p>
       <h1>B P Satwick</h1>
-      <p class="role">AI Engineer building GenAI products on AWS</p>
-      <p class="lead">For the last 2 years I've built LLM products at Mindlinks and NeuralRoots: AI agents and conversational analytics on MemberJunction, multi-step agents with LangGraph, and the AWS APIs and integrations behind them.</p>
+      <p class="role">AI engineer for data integrations and AI products</p>
+      <p class="lead">I build AI products and the integrations that feed them data. Over 2.5 years I've built a conversational AI data analyst on MemberJunction, connected platforms to external APIs like Google Workspace, Asana, QuickBooks, Datalastic and Alpha Vantage, built live vessel tracking with geofence alerts, a market signal platform for stocks and crypto, and AI agents with LangGraph.</p>
       <div class="btns">
         <a class="btn solid" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
         <a class="btn" href="https://www.linkedin.com/in/b-p-satwick-2b9a53223/" target="_blank" rel="noopener">LinkedIn</a>
@@ -243,8 +265,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
     </div>
     <dl class="facts">
       <div><dt>Current role</dt><dd>AI Developer, Mindlinks Inc and NeuralRoots</dd></div>
-      <div><dt>Experience</dt><dd>2 years in AI development, including a 6-month internship</dd></div>
-      <div><dt>Focus</dt><dd>AI agents, conversational analytics, text-to-SQL, RAG</dd></div>
+      <div><dt>Experience</dt><dd>2.5+ years, including internships</dd></div>
+      <div><dt>Focus</dt><dd>AI agents, conversational analytics, data integration with external APIs</dd></div>
       <div><dt>Core stack</dt><dd>MemberJunction, LangGraph, TypeScript, Python, AWS</dd></div>
       <div><dt>Location</dt><dd>Bengaluru, open to relocating</dd></div>
       <div><dt>Education</dt><dd>B.E. Computer Science, Sir MVIT, 2024</dd></div>
@@ -258,8 +280,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
     <ol class="xp" style="margin-top:36px">
       <li><span class="when">May 2025 to now</span><div><h3>AI Developer</h3><div class="org">Mindlinks Inc and NeuralRoots, Bengaluru</div>
         <ul>
-          <li>Built AlignIQ, an AI analytics assistant on MemberJunction that answers questions over AWS Redshift with SQL and charts.</li>
-          <li>Built the Align platform's API layer on AWS API Gateway and Cognito, plus Google, Asana and QuickBooks integrations.</li>
+          <li>Built an AI data analyst on MemberJunction: plain-English questions over AWS Redshift, explained answers, and charts that can be saved and refreshed.</li>
+          <li>Built a secure AWS API for a work-management platform, with Google Workspace, Asana and QuickBooks integrations.</li>
           <li>Published a Google Sheets connector on the Google Workspace Marketplace.</li>
           <li>Built a market signal platform for US equities and crypto with daily WhatsApp signals.</li>
           <li>Built Harbour Lynx: vessel and barge tracking on Google Maps with Datalastic data and geofence entry and exit alerts.</li>
@@ -278,90 +300,66 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
 <section id="work">
   <div class="wrap">
     <h2>Projects</h2>
-    <p class="sub">What I built at Mindlinks and NeuralRoots, and how.</p>
+    <p class="sub">What I built at Mindlinks and NeuralRoots.</p>
 
     <article class="proj" id="p-aligniq">
       <div>
-        <h3>AlignIQ</h3>
-        <p class="ctx">AI analytics for the <a href="https://aligntoday.com/" target="_blank" rel="noopener">Align</a> platform, 2025 to now</p>
-        <ul class="tags"><li>MemberJunction</li><li>TypeScript</li><li>Node.js</li><li>AWS Redshift</li><li>pgvector</li><li>Embeddings</li></ul>
-        <dl class="pbr">
-          <div><dt>Problem</dt><dd>Business users had their data in a Redshift warehouse but needed an analyst to write SQL for every question.</dd></div>
-          <div><dt>Built</dt><dd>Custom AI agents and actions on MemberJunction's data layer. The agent finds the right tables with pgvector search, writes and runs the SQL on Redshift, and picks the chart that fits the result.</dd></div>
-          <div class="res"><dt>Result</dt><dd>Users ask in plain English and get a chart back, without writing a query.</dd></div>
-        </dl>
+        <h3>AI data analyst</h3>
+        <p class="ctx">Conversational analytics built on <a href="https://memberjunction.org/" target="_blank" rel="noopener">MemberJunction</a>, 2025 to now</p>
+        <ul class="tags"><li>MemberJunction</li><li>TypeScript</li><li>Node.js</li><li>AWS Redshift</li><li>pgvector</li></ul>
+        <p class="what">An AI analyst that lets business users ask questions about their data in plain English.</p>
+        <ul class="feat">
+          <li>Answers each question with a chart built from warehouse data</li>
+          <li>Explains what is happening in the data in plain words</li>
+          <li>Saves any generated chart so users can come back to it</li>
+          <li>Refreshes saved charts with the latest data whenever needed</li>
+        </ul>
       </div>
-      <div class="demo" aria-label="Animated example of the AlignIQ analytics agent">
+      <div class="demo" aria-label="Animated example of the AI data analyst">
         <div class="bar"><b>Ask your data</b><span id="dstate">Writing SQL</span></div>
         <div class="ask" id="dq" aria-live="polite"></div>
         <div class="sql" id="dsql" aria-hidden="true"></div>
         <div class="chart" id="dchart" aria-hidden="true"></div>
-        <div class="foot">How the agent works, shown with sample data.</div>
-      </div>
-    </article>
-
-    <article class="proj" id="p-agent">
-      <div>
-        <h3>Requirements-to-project agent</h3>
-        <p class="ctx">Agentic AI at NeuralRoots, 2024 to 2025</p>
-        <ul class="tags"><li>LangGraph</li><li>LangChain</li><li>Python</li><li>LLMs</li></ul>
-        <dl class="pbr">
-          <div><dt>Problem</dt><dd>Setting up a new project from a requirements document is slow, repetitive work.</dd></div>
-          <div><dt>Built</dt><dd>A LangGraph agent that reads the document, plans the modules, and generates the project step by step.</dd></div>
-          <div class="res"><dt>Result</dt><dd>A first version of the project, generated straight from the spec.</dd></div>
-        </dl>
-      </div>
-      <div class="mock" data-anim="steps">
-        <div class="t">requirements.docx, sample run</div>
-        <div class="step"><span class="ic">✓</span>Read the requirements<small>12 features</small></div>
-        <div class="step"><span class="ic">✓</span>Plan modules and data models<small>5 modules</small></div>
-        <div class="step"><span class="ic">✓</span>Generate API and services</div>
-        <div class="step"><span class="ic">✓</span>Generate UI screens</div>
-        <div class="step"><span class="ic">✓</span>Write tests and README</div>
+        <div class="insight" id="dins"></div>
+        <div class="acts"><span class="pill" id="dsave">Save chart</span><span class="pill" id="drefresh">Refresh</span></div>
+        <div class="foot">Sample data.</div>
       </div>
     </article>
 
     <article class="proj" id="p-align">
       <div>
-        <h3>Align API and connectors</h3>
-        <p class="ctx">Platform engineering for Align, 2025</p>
-        <ul class="tags"><li>AWS API Gateway</li><li>Cognito</li><li>IAM</li><li>S3</li><li>CloudWatch</li><li>Apps Script</li><li>TypeScript</li><li>C# / .NET</li></ul>
-        <dl class="pbr">
-          <div><dt>Problem</dt><dd>Align needed a secure public API and had to sync with the tools its customers already used.</dd></div>
-          <div><dt>Built</dt><dd>The API layer on API Gateway with Cognito auth and CloudWatch monitoring, integrations with Google, Asana and QuickBooks, and a Google Sheets connector.</dd></div>
-          <div class="res"><dt>Result</dt><dd>The Sheets connector is published on the Google Workspace Marketplace.</dd></div>
-        </dl>
+        <h3>API and data integrations</h3>
+        <p class="ctx">Work-management platform, 2025</p>
+        <ul class="tags"><li>AWS API Gateway</li><li>Cognito</li><li>CloudWatch</li><li>Apps Script</li><li>TypeScript</li><li>C# / .NET</li></ul>
+        <p class="what">A secure API and the integrations that bring data in from the tools teams already use.</p>
+        <ul class="feat">
+          <li>Public API on AWS with secure sign-in and monitoring</li>
+          <li>Data sync with Google Workspace, Asana and QuickBooks</li>
+          <li>Google Sheets connector, published on the Google Workspace Marketplace</li>
+        </ul>
       </div>
-      <div class="mock hub" data-anim="hub">
-        <div class="t">Requests flowing through the Align API</div>
-        <svg viewBox="0 0 420 260" aria-hidden="true">
-          <line class="wire" x1="210" y1="130" x2="70" y2="40"/>
-          <line class="wire" x1="210" y1="130" x2="350" y2="40"/>
-          <line class="wire" x1="210" y1="130" x2="70" y2="220"/>
-          <line class="wire" x1="210" y1="130" x2="350" y2="220"/>
-          <circle class="pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M70 40 L210 130"/></circle>
-          <circle class="pulse" r="4"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite" path="M210 130 L350 40"/></circle>
-          <circle class="pulse" r="4"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M70 220 L210 130"/></circle>
-          <circle class="pulse" r="4"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M210 130 L350 220"/></circle>
-          <g class="n core"><rect x="140" y="106" width="140" height="48" rx="10"/><text x="210" y="128">Align API</text><text x="210" y="145" style="fill:#93A6BF;font-size:11px">Cognito auth</text></g>
-          <g class="n"><rect x="15" y="20" width="110" height="38" rx="8"/><text x="70" y="44">Google Sheets</text></g>
-          <g class="n"><rect x="295" y="20" width="110" height="38" rx="8"/><text x="350" y="44">Asana</text></g>
-          <g class="n"><rect x="15" y="200" width="110" height="38" rx="8"/><text x="70" y="224">QuickBooks</text></g>
-          <g class="n"><rect x="295" y="200" width="110" height="38" rx="8"/><text x="350" y="224">CloudWatch</text></g>
-        </svg>
+      <div class="mock" data-anim="integr">
+        <div class="t">Integrations, sample workspace</div>
+        <div class="irow"><span class="logo" style="background:#1E8E5A">S</span><div><b>Google Sheets</b><small>Export reports to Sheets</small></div><span class="st">Not connected</span></div>
+        <div class="irow"><span class="logo" style="background:#E8615A">A</span><div><b>Asana</b><small>Sync projects and tasks</small></div><span class="st">Not connected</span></div>
+        <div class="irow"><span class="logo" style="background:#2CA01C">Q</span><div><b>QuickBooks</b><small>Sync invoices and customers</small></div><span class="st">Not connected</span></div>
+        <div class="irow"><span class="logo" style="background:#4285F4">G</span><div><b>Google Workspace</b><small>Sign in and calendar data</small></div><span class="st">Not connected</span></div>
+        <div class="slog" id="slog"></div>
       </div>
     </article>
 
     <article class="proj" id="p-signals">
       <div>
         <h3>Market signal platform</h3>
-        <p class="ctx">US equities and crypto, 2025</p>
+        <p class="ctx">US stocks and crypto, 2025</p>
         <ul class="tags"><li>Python</li><li>Alpha Vantage</li><li>X API</li><li>Twilio</li><li>Coinbase API</li><li>Web scraping</li></ul>
-        <dl class="pbr">
-          <div><dt>Problem</dt><dd>Traders were checking charts, earnings and news feeds by hand before every session.</dd></div>
-          <div><dt>Built</dt><dd>A technical-analysis engine that sends signals on WhatsApp every morning, automated fundamental analysis on earnings, a news tracker for curated X accounts, and Coinbase trading.</dd></div>
-          <div class="res"><dt>Result</dt><dd>Signals, earnings analysis and news arrive in one WhatsApp thread every morning.</dd></div>
-        </dl>
+        <p class="what">Daily trading signals and market news for US stocks and crypto, delivered on WhatsApp.</p>
+        <ul class="feat">
+          <li>Technical-analysis signals sent on WhatsApp every morning</li>
+          <li>Fundamental analysis as soon as companies report results</li>
+          <li>News from selected X accounts, checked every few minutes</li>
+          <li>Automated crypto trading through Coinbase</li>
+        </ul>
       </div>
       <div class="mock" data-anim="chat">
         <div class="t">WhatsApp, sample messages</div>
@@ -374,17 +372,18 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
       </div>
     </article>
 
-
     <article class="proj" id="p-lynx">
       <div>
         <h3>Harbour Lynx</h3>
         <p class="ctx">Vessel tracking and geofence alerts, 2025</p>
         <ul class="tags"><li>Datalastic API</li><li>Google Maps API</li><li>Geofencing</li><li>Vessel data</li></ul>
-        <dl class="pbr">
-          <div><dt>Problem</dt><dd>Operators needed to know where their vessels and barges were, and when one arrived at or left a port or work zone.</dd></div>
-          <div><dt>Built</dt><dd>Vessel tracking on Google Maps using the Datalastic API for position, length, breadth, port and destination. Users draw geofences on the map, and the system alerts them when a vessel enters or exits one.</dd></div>
-          <div class="res"><dt>Result</dt><dd>Live vessel and barge positions on one map, with automatic entry and exit alerts.</dd></div>
-        </dl>
+        <p class="what">Live tracking for vessels and barges, with alerts when they enter or leave an area.</p>
+        <ul class="feat">
+          <li>Vessel details from Datalastic: position, length, breadth, port and destination</li>
+          <li>Live vessel and barge positions on Google Maps</li>
+          <li>Geofences drawn directly on the map</li>
+          <li>Alerts when a vessel enters or exits a geofence</li>
+        </ul>
       </div>
       <div class="mock lynx" data-anim="lynx">
         <div class="t">Live map, sample vessels</div>
@@ -405,16 +404,39 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
       </div>
     </article>
 
+    <article class="proj" id="p-agent">
+      <div>
+        <h3>Requirements-to-project agent</h3>
+        <p class="ctx">Agentic AI, 2024 to 2025</p>
+        <ul class="tags"><li>LangGraph</li><li>LangChain</li><li>Python</li><li>LLMs</li></ul>
+        <p class="what">An AI agent that turns a requirements document into a working project.</p>
+        <ul class="feat">
+          <li>Reads the requirements document</li>
+          <li>Plans the modules and data models</li>
+          <li>Generates the project step by step, from API to UI to tests</li>
+        </ul>
+      </div>
+      <div class="mock" data-anim="steps">
+        <div class="t">requirements.docx, sample run</div>
+        <div class="step"><span class="ic">✓</span>Read the requirements<small>12 features</small></div>
+        <div class="step"><span class="ic">✓</span>Plan modules and data models<small>5 modules</small></div>
+        <div class="step"><span class="ic">✓</span>Generate API and services</div>
+        <div class="step"><span class="ic">✓</span>Generate UI screens</div>
+        <div class="step"><span class="ic">✓</span>Write tests and README</div>
+      </div>
+    </article>
+
     <article class="proj" id="p-parivar">
       <div>
         <h3>Parivar Search</h3>
-        <p class="ctx">Genealogy search at NeuralRoots, 2024 to 2025</p>
+        <p class="ctx">Genealogy search, 2024 to 2025</p>
         <ul class="tags"><li>Python</li><li>Node.js</li><li>ML search</li></ul>
-        <dl class="pbr">
-          <div><dt>Problem</dt><dd>Generations of family records sat in old pandit documents that nobody could search.</dd></div>
-          <div><dt>Built</dt><dd>The web app and search engine over the extracted records, with results drawn as family trees.</dd></div>
-          <div class="res"><dt>Result</dt><dd>Records that existed only on paper are now searchable by name and place.</dd></div>
-        </dl>
+        <p class="what">A search engine for family records from old pandit genealogy documents.</p>
+        <ul class="feat">
+          <li>Search a large set of records by name and place</li>
+          <li>Results shown as family trees</li>
+          <li>Web app for families to explore their records</li>
+        </ul>
       </div>
       <div class="mock tree" data-anim="tree">
         <div class="q">Search: Sharma, Varanasi <span style="color:#93A6BF;font-size:13px">(sample data)</span></div>
@@ -430,7 +452,6 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
         </svg>
       </div>
     </article>
-
   </div>
 </section>
 
@@ -476,16 +497,20 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const demos = [
   { q: "Which regions grew fastest last quarter?",
     sql: "SELECT region, revenue_growth\nFROM regional_revenue\nWHERE quarter = 'Q3'\nORDER BY revenue_growth DESC\nLIMIT 5;",
-    data: [["South",34],["West",27],["North",19],["East",12],["Central",8]], unit:"%" },
+    data: [["South",34],["West",27],["North",19],["East",12],["Central",8]], unit:"%",
+    ins: "South grew fastest at 34%, more than four times Central. West and South together drove most of the growth." },
   { q: "How many tasks did each team close this month?",
     sql: "SELECT team, COUNT(*) AS closed\nFROM tasks\nWHERE status = 'done'\n  AND closed_at >= DATE_TRUNC('month', NOW())\nGROUP BY team ORDER BY closed DESC;",
-    data: [["Design",142],["Platform",118],["Sales",96],["Support",74],["Ops",51]], unit:"" },
+    data: [["Design",142],["Platform",118],["Sales",96],["Support",74],["Ops",51]], unit:"",
+    ins: "Design closed the most tasks this month, 142. Ops closed the fewest, about a third of Design." },
   { q: "Top customers by invoice value this year?",
     sql: "SELECT customer, SUM(amount) AS total\nFROM invoices\nWHERE EXTRACT(year FROM issued) = 2026\nGROUP BY customer\nORDER BY total DESC LIMIT 5;",
-    data: [["Acme",48],["Nova",41],["Kite",33],["Orbit",26],["Lumen",19]], unit:"k" }
+    data: [["Acme",48],["Nova",41],["Kite",33],["Orbit",26],["Lumen",19]], unit:"k",
+    ins: "Acme is the top customer at 48k. The top two make up over half of the top-five total." }
 ];
 const dq = document.getElementById('dq'), dsql = document.getElementById('dsql'),
-      dchart = document.getElementById('dchart'), dstate = document.getElementById('dstate');
+      dchart = document.getElementById('dchart'), dstate = document.getElementById('dstate'),
+      dins = document.getElementById('dins'), dsave = document.getElementById('dsave'), dref = document.getElementById('drefresh');
 const kw = /\b(SELECT|FROM|WHERE|ORDER BY|GROUP BY|LIMIT|AND|AS|DESC|COUNT|SUM|DATE_TRUNC|EXTRACT|NOW)\b/g;
 const hl = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(kw,'<span class="k">$1</span>');
 
@@ -499,7 +524,7 @@ function drawChart(d, show){
   }));
 }
 async function runDemo(){
-  if (reduce){ const d=demos[0]; dq.textContent=d.q; dsql.innerHTML=hl(d.sql); dstate.textContent='Answered'; drawChart(d,false);
+  if (reduce){ const d=demos[0]; dq.textContent=d.q; dsql.innerHTML=hl(d.sql); dstate.textContent='Answered'; drawChart(d,false); dins.textContent=d.ins; dins.classList.add('on'); dsave.className='pill on'; dsave.textContent='Saved ✓';
     dchart.querySelectorAll('.b').forEach(b=>b.style.height=b.dataset.h+'%'); dchart.querySelectorAll('.v').forEach(v=>v.style.opacity=1); return; }
   let i=0;
   while(true){
@@ -510,7 +535,13 @@ async function runDemo(){
     for (let c=1;c<=d.sql.length;c+=3){ dsql.innerHTML=hl(d.sql.slice(0,c)); await sleep(16); }
     dsql.innerHTML=hl(d.sql); dstate.textContent='Running on Redshift'; await sleep(600);
     dstate.textContent='Answered'; drawChart(d,true);
-    await sleep(4200);
+    await sleep(1100); dins.textContent=d.ins; dins.classList.add('on');
+    await sleep(1600); dsave.className='pill on'; dsave.textContent='Saved ✓';
+    await sleep(1400); dref.className='pill busy'; dref.textContent='Refreshing'; dstate.textContent='Refreshing';
+    dchart.querySelectorAll('.b').forEach(b=>b.style.height='0'); await sleep(500); drawChart(d,true);
+    await sleep(700); dref.className='pill on'; dref.textContent='Refreshed just now'; dstate.textContent='Up to date';
+    await sleep(3000);
+    dins.classList.remove('on'); dins.textContent=''; dsave.className='pill'; dsave.textContent='Save chart'; dref.className='pill'; dref.textContent='Refresh';
   }
 }
 runDemo();
@@ -545,6 +576,15 @@ const players = {
       if(!now&&was){alertEl.className='alert out';alertEl.textContent=`${stamp()}  MV Coral Star exited Geofence: berth zone`;}
       was=now; requestAnimationFrame(step);}
     requestAnimationFrame(step);
+  },
+
+  async integr(el){
+    const rows=[...el.querySelectorAll('.st')], log=el.querySelector('#slog');
+    const msgs=['Exported 3 reports to Google Sheets','Synced 128 tasks from Asana','Synced 42 invoices from QuickBooks','Connected 9 team calendars'];
+    for(let i=0;i<rows.length;i++){ const r=rows[i];
+      r.className='st busy'; r.textContent='Connecting'; await sleep(reduce?0:700);
+      r.className='st ok'; r.textContent='Connected';
+      log.innerHTML='<b>✓</b> '+msgs[i]; log.classList.add('on'); await sleep(reduce?0:500); }
   },
   hub(){}
 };
