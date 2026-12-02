@@ -134,7 +134,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
 
 /* skills + services */
 .skills .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.sphere{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;touch-action:none;cursor:grab;user-select:none}
+.sphere{position:relative;z-index:0;isolation:isolate;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;touch-action:none;cursor:grab;user-select:none}
 .sphere:active{cursor:grabbing}
 .sphere button{position:absolute;left:50%;top:50%;background:none;border:0;color:var(--paper);font:500 15px var(--body);padding:4px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;will-change:transform,opacity}
 .sphere button:hover{color:var(--amber)}
