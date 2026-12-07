@@ -218,6 +218,34 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
 .slog.on{opacity:1}
 .slog b{color:var(--ok);font-weight:600}
 
+
+.gs{padding:0;overflow:hidden}
+.gs .foot{padding:0 16px 14px;margin-top:4px}
+.gs-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.gs-ico{width:16px;height:20px;border-radius:3px;background:#1E8E5A;display:inline-block}
+.gs-file{margin-left:auto;color:var(--mist);font-size:12px}
+.gs-body{display:grid;grid-template-columns:1.5fr 1fr}
+.gs-grid{font-size:12.5px;border-right:1px solid var(--line)}
+.gs-row{display:grid;grid-template-columns:26px 1.35fr .8fr 1.1fr;border-bottom:1px solid var(--line);min-height:34px}
+.gs-row span{padding:8px 8px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .5s,color .5s}
+.gs-row span:first-child{border-left:0;color:var(--mist);text-align:center;padding:8px 0;background:rgba(255,255,255,.02)}
+.gs-head span{color:var(--mist);text-align:center;background:rgba(255,255,255,.02);padding:5px 0}
+.gs-cols span:not(:first-child){font-weight:600;color:var(--paper)}
+.gs-row span.new{background:rgba(94,214,160,.10)}
+.gs-row span.chg{background:rgba(255,181,71,.18);color:var(--amber)}
+.gs-side{padding:14px;font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.gs-title{font-weight:600;font-size:14px;margin-bottom:4px}
+.gs-side label{color:var(--mist);font-size:11.5px}
+.gs-in{min-height:30px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--ink);font-family:var(--code);font-size:11.5px;overflow:hidden;white-space:nowrap}
+.gs-btn{margin-top:6px;text-align:center;padding:7px;border-radius:6px;background:var(--line);color:var(--mist);font-weight:600;transition:all .3s}
+.gs-btn.on{background:var(--cobalt);color:#fff}
+.gs-stat{margin-top:4px;font-size:12px;color:var(--mist);min-height:34px;transition:color .3s}
+.gs-stat.ok{color:var(--ok)} .gs-stat.busy{color:var(--cobalt)} .gs-stat.warn{color:var(--amber)}
+.gs-toast{margin:12px 16px 8px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--ink);font-size:13px;color:var(--mist);min-height:38px;opacity:0;transition:opacity .4s}
+.gs-toast.on{opacity:1}
+.gs-toast b{color:var(--paper);font-weight:600}
+@media (max-width:560px){.gs-body{grid-template-columns:1fr}.gs-grid{border-right:0;border-bottom:1px solid var(--line)}}
+
 /* reveal on scroll, used only for the project mockups */
 @media (max-width:900px){
   .hero .wrap,.proj,.skills .wrap{grid-template-columns:1fr}
@@ -330,21 +358,36 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,4vw,48px);let
       <div>
         <h3>API and data integrations</h3>
         <p class="ctx">Work-management platform, 2025</p>
-        <ul class="tags"><li>AWS API Gateway</li><li>Cognito</li><li>CloudWatch</li><li>Apps Script</li><li>TypeScript</li><li>C# / .NET</li></ul>
-        <p class="what">A secure API and the integrations that bring data in from the tools teams already use.</p>
+        <ul class="tags"><li>Asana API</li><li>QuickBooks API</li><li>Webhooks</li><li>Apps Script</li><li>OAuth tokens</li><li>AWS API Gateway</li><li>TypeScript</li></ul>
+        <p class="what">Connected the platform to the tools teams already use, and let users pull its data straight into Google Sheets.</p>
         <ul class="feat">
+          <li>Asana and QuickBooks integrations through their APIs, with webhooks for real-time updates</li>
+          <li>Google Sheets connector, published on the Google Workspace Marketplace: install it, add the API URL and access token, and load data into a sheet</li>
+          <li>The connector refreshes the access token with a refresh token, so sheets stay connected</li>
           <li>Public API on AWS with secure sign-in and monitoring</li>
-          <li>Data sync with Google Workspace, Asana and QuickBooks</li>
-          <li>Google Sheets connector, published on the Google Workspace Marketplace</li>
         </ul>
       </div>
-      <div class="mock" data-anim="integr">
-        <div class="t">Integrations, sample workspace</div>
-        <div class="irow"><span class="logo" style="background:#1E8E5A">S</span><div><b>Google Sheets</b><small>Export reports to Sheets</small></div><span class="st">Not connected</span></div>
-        <div class="irow"><span class="logo" style="background:#E8615A">A</span><div><b>Asana</b><small>Sync projects and tasks</small></div><span class="st">Not connected</span></div>
-        <div class="irow"><span class="logo" style="background:#2CA01C">Q</span><div><b>QuickBooks</b><small>Sync invoices and customers</small></div><span class="st">Not connected</span></div>
-        <div class="irow"><span class="logo" style="background:#4285F4">G</span><div><b>Google Workspace</b><small>Sign in and calendar data</small></div><span class="st">Not connected</span></div>
-        <div class="slog" id="slog"></div>
+      <div class="mock gs" data-anim="sheet" aria-label="Animated example of the Google Sheets connector">
+        <div class="gs-top"><span class="gs-ico"></span><b>Project tracker</b><span class="gs-file">Extensions &gt; Data connector</span></div>
+        <div class="gs-body">
+          <div class="gs-grid">
+            <div class="gs-row gs-head"><span></span><span>A</span><span>B</span><span>C</span></div>
+            <div class="gs-row gs-cols"><span>1</span><span>Task</span><span>Owner</span><span>Status</span></div>
+            <div class="gs-row"><span>2</span><span></span><span></span><span></span></div>
+            <div class="gs-row"><span>3</span><span></span><span></span><span></span></div>
+            <div class="gs-row"><span>4</span><span></span><span></span><span></span></div>
+            <div class="gs-row"><span>5</span><span></span><span></span><span></span></div>
+          </div>
+          <div class="gs-side">
+            <div class="gs-title">Data connector</div>
+            <label>API URL</label><div class="gs-in" id="gsUrl"></div>
+            <label>Access token</label><div class="gs-in" id="gsTok"></div>
+            <div class="gs-btn" id="gsBtn">Connect</div>
+            <div class="gs-stat" id="gsStat">Not connected</div>
+          </div>
+        </div>
+        <div class="gs-toast" id="gsToast"></div>
+        <div class="foot">Sample data.</div>
       </div>
     </article>
 
@@ -585,6 +628,38 @@ const players = {
       r.className='st busy'; r.textContent='Connecting'; await sleep(reduce?0:700);
       r.className='st ok'; r.textContent='Connected';
       log.innerHTML='<b>✓</b> '+msgs[i]; log.classList.add('on'); await sleep(reduce?0:500); }
+  },
+
+  async sheet(el){
+    const $=id=>el.querySelector('#'+id);
+    const url=$('gsUrl'), tok=$('gsTok'), btn=$('gsBtn'), st=$('gsStat'), toast=$('gsToast');
+    const cells=[...el.querySelectorAll('.gs-row:not(.gs-head):not(.gs-cols)')].map(r=>[...r.querySelectorAll('span')].slice(1));
+    const data=[["Launch website","Priya","In progress"],["Invoice #1042","Rahul","Pending"],["Q1 report","Anita","Done"],["Client onboarding","Vikram","In progress"]];
+    const setStat=(t,c)=>{st.textContent=t;st.className='gs-stat'+(c?' '+c:'');};
+    const show=html=>{toast.innerHTML=html;toast.classList.add('on');};
+    const fill=()=>data.forEach((r,i)=>r.forEach((v,j)=>{cells[i][j].textContent=v;}));
+    if(reduce){url.textContent='https://api.example.com/v1';tok.textContent='••••••••a91f';btn.className='gs-btn on';btn.textContent='Connected';fill();
+      setStat('Connected. Token refreshes automatically','ok');show('<b>Webhook</b> from Asana: "Launch website" marked Done');cells[0][2].textContent='Done';return;}
+    const type=async(node,text,ms)=>{for(let i=1;i<=text.length;i++){node.textContent=text.slice(0,i);await sleep(ms);}};
+    while(true){
+      cells.flat().forEach(c=>{c.textContent='';c.className='';}); url.textContent=''; tok.textContent='';
+      btn.className='gs-btn'; btn.textContent='Connect'; setStat('Not connected'); toast.classList.remove('on');
+      await sleep(500);
+      await type(url,'https://api.example.com/v1',35);
+      await type(tok,'••••••••••••a91f',30);
+      await sleep(300); btn.className='gs-btn on'; btn.textContent='Connecting'; setStat('Connecting…','busy'); await sleep(900);
+      btn.textContent='Connected'; setStat('Connected. Loading data…','ok');
+      for(let i=0;i<data.length;i++){ data[i].forEach((v,j)=>{cells[i][j].textContent=v;cells[i][j].className='new';}); await sleep(260); }
+      await sleep(700); cells.flat().forEach(c=>c.className=''); setStat('Connected','ok');
+      await sleep(1400);
+      setStat('Access token expired','warn'); await sleep(1100);
+      setStat('Refreshing with refresh token…','busy'); await sleep(1100);
+      setStat('Token refreshed. Still connected','ok'); await sleep(1400);
+      show('<b>Webhook</b> from Asana: "Launch website" marked Done');
+      cells[0][2].textContent='Done'; cells[0][2].className='chg'; await sleep(2000);
+      show('<b>Webhook</b> from QuickBooks: Invoice #1042 paid');
+      cells[1][2].textContent='Paid'; cells[1][2].className='chg'; await sleep(3200);
+    }
   },
   hub(){}
 };
